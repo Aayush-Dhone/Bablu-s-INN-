@@ -1,0 +1,12 @@
+[
+  {
+    "inquiryId": "BI-MY9T022M",
+    "guestName": "Priya Deshmukh",
+    "contact": "priya@example.com",
+    "roomSlug": "standard-room",
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-03",
+    "guests": 2,
+    "createdAt": "2026-12-30T07:18:36.715Z"
+  }
+]
