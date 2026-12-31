@@ -8,5 +8,66 @@
     "checkOut": "2027-01-03",
     "guests": 2,
     "createdAt": "2026-12-30T07:18:36.715Z"
+  },
+  {
+    "inquiryId": "BI-MYB28719",
+    "guestName": "Priya Deshmukh",
+    "contact": "priya@example.com",
+    "roomSlug": "standard-room",
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-03",
+    "guests": 2,
+    "createdAt": "2026-12-31T04:24:39.073Z"
+  },
+  {
+    "inquiryId": "BI-MYB2XN0L",
+    "guestName": "Priya Deshmukh",
+    "contact": "priya@example.com",
+    "roomSlug": "standard-room",
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-03",
+    "guests": 2,
+    "createdAt": "2026-12-31T04:44:26.183Z"
+  },
+  {
+    "inquiryId": "BI-MYB316Z7",
+    "guestName": "Priya Deshmukh",
+    "contact": "priya@example.com",
+    "roomSlug": "standard-room",
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-03",
+    "guests": 2,
+    "createdAt": "2026-12-31T04:47:12.021Z"
+  },
+  {
+    "inquiryId": "BI-MYB35ARG",
+    "guestName": "s",
+    "contact": "aayushdhone09@gmail.com",
+    "roomSlug": "single-bed",
+    "checkIn": "2026-12-26",
+    "checkOut": "2026-12-30",
+    "guests": 1,
+    "notes": "",
+    "createdAt": "2026-12-31T04:50:23.552Z"
+  },
+  {
+    "inquiryId": "BI-MYB3BLTX",
+    "guestName": "Priya Deshmukh",
+    "contact": "priya@example.com",
+    "roomSlug": "standard-room",
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-03",
+    "guests": 2,
+    "createdAt": "2026-12-31T04:55:17.862Z"
+  },
+  {
+    "inquiryId": "BI-MYBBDMY0",
+    "guestName": "Priya Deshmukh",
+    "contact": "priya@example.com",
+    "roomSlug": "standard-room",
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-03",
+    "guests": 2,
+    "createdAt": "2026-12-31T08:40:49.581Z"
   }
 ]

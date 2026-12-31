@@ -29,8 +29,7 @@ export function InquiryForm({ initialRoomSlug }: InquiryFormProps) {
   } | null>(null);
   const [serverError, setServerError] = useState('');
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function submitInquiry() {
     setServerError('');
     setConfirmation(null);
 
@@ -98,9 +97,48 @@ export function InquiryForm({ initialRoomSlug }: InquiryFormProps) {
     }
   }
 
+  if (confirmation) {
+    return (
+      <div
+        role="status"
+        className="rounded-2xl border border-[#B7D7C5] bg-white p-8 shadow-xs text-center"
+      >
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B45309]">
+          Reference ID: {confirmation.inquiryId}
+        </p>
+        <h2 className="mt-2 font-serif text-3xl font-semibold text-[#1C2B25]">
+          Thank You for Your Inquiry!
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-[#46554F]">
+          {confirmation.message}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={confirmation.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full bg-[#1C2B25] px-6 py-2.5 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#2B3F37]"
+          >
+            Send Details on WhatsApp →
+          </a>
+          <button
+            type="button"
+            onClick={() => setConfirmation(null)}
+            className="inline-flex items-center rounded-full border border-[#D8CFC0] px-5 py-2.5 text-sm font-medium text-[#1C2B25] transition-colors hover:bg-[#F3EDE2]"
+          >
+            Submit Another Inquiry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submitInquiry();
+      }}
       noValidate
       className="rounded-2xl border border-[#E6DFD3] bg-white p-6 shadow-xs sm:p-8"
     >
@@ -111,24 +149,6 @@ export function InquiryForm({ initialRoomSlug }: InquiryFormProps) {
         Send your preferred dates and room type. We&apos;ll confirm availability
         shortly.
       </p>
-
-      {confirmation && (
-        <div
-          role="status"
-          className="mt-5 rounded-xl border border-[#B7D7C5] bg-[#EEF7F2] p-4 text-sm text-[#1C2B25]"
-        >
-          <p className="font-semibold">Inquiry Received ({confirmation.inquiryId})</p>
-          <p className="mt-1">{confirmation.message}</p>
-          <a
-            href={confirmation.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center rounded-full bg-[#1C2B25] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#2B3F37]"
-          >
-            Send Details on WhatsApp →
-          </a>
-        </div>
-      )}
 
       {serverError && (
         <div
@@ -265,7 +285,8 @@ export function InquiryForm({ initialRoomSlug }: InquiryFormProps) {
       </div>
 
       <button
-        type="submit"
+        type="button"
+        onClick={() => void submitInquiry()}
         disabled={submitting}
         className="mt-6 w-full rounded-full bg-[#B45309] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#92400E] disabled:cursor-not-allowed disabled:opacity-60"
       >

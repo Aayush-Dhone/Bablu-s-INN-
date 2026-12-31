@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import path from 'path';
+import { ROOMS } from '@/data/rooms';
 import { validateInquiry } from '@/lib/validateInquiry';
 import type { BookingInquiryInput } from '@/types/lodge';
 
@@ -54,6 +55,69 @@ export async function POST(request: Request) {
     await writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
   } catch {
     // Non-fatal in read-only serverless environments; WhatsApp handoff still proceeds
+  }
+
+  const roomName =
+    ROOMS.find((r) => r.slug === input.roomSlug)?.name ?? input.roomSlug;
+  const alertText = [
+    `New Bablu's INN Inquiry (${inquiryId})`,
+    `Name: ${input.guestName}`,
+    `Contact: ${input.contact}`,
+    `Room: ${roomName}`,
+    `Check-in: ${input.checkIn}`,
+    `Check-out: ${input.checkOut}`,
+    `Guests: ${input.guests}`,
+    input.notes ? `Notes: ${input.notes}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const deskPhone = process.env.DESK_WHATSAPP_NUMBER ?? '919284897997';
+  const twilioSid = process.env.TWILIO_ACCOUNT_SID;
+  const twilioToken = process.env.TWILIO_AUTH_TOKEN;
+  const twilioFrom = process.env.TWILIO_WHATSAPP_FROM ?? 'whatsapp:+14155238886';
+
+  if (twilioSid && twilioToken) {
+    try {
+      const toNumber = deskPhone.startsWith('whatsapp:')
+        ? deskPhone
+        : `whatsapp:+${deskPhone.replace(/^\+/, '')}`;
+      const fromNumber = twilioFrom.startsWith('whatsapp:')
+        ? twilioFrom
+        : `whatsapp:${twilioFrom}`;
+
+      const formBody = new URLSearchParams({
+        From: fromNumber,
+        To: toNumber,
+        Body: alertText,
+      });
+
+      const authHeader = Buffer.from(`${twilioSid}:${twilioToken}`).toString('base64');
+      await fetch(
+        `https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(twilioSid)}/Messages.json`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${authHeader}`,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formBody.toString(),
+        }
+      );
+    } catch {
+      // Do not fail guest submission if Twilio is temporarily unreachable
+    }
+  } else if (process.env.CALLMEBOT_API_KEY) {
+    try {
+      const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(
+        deskPhone
+      )}&text=${encodeURIComponent(alertText)}&apikey=${encodeURIComponent(
+        process.env.CALLMEBOT_API_KEY
+      )}`;
+      await fetch(url);
+    } catch {
+      // Do not fail guest submission if notification service is temporarily unreachable
+    }
   }
 
   return NextResponse.json(
